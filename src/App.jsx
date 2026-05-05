@@ -95,6 +95,19 @@ export default function App() {
             <Contact />
           </main>
           <Footer />
+
+          {/* Sticky Get Free Quote button */}
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2, duration: 0.5 }}
+            onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold text-sm shadow-lg shadow-blue-500/40 hover:shadow-blue-500/60 hover:-translate-y-0.5 transition-all duration-200"
+            aria-label="Get a free quote"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
+            Get Free Quote
+          </motion.button>
         </motion.div>
       )}
     </>
